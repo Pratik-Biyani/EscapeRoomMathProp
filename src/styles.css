@@ -1,0 +1,213 @@
+/* src/styles.css */
+
+/* Apply full-screen background and center content */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f7fafc;
+  font-family: 'Arial', sans-serif;
+  transition: background-color 0.5s ease-in-out;
+  overflow: hidden;
+}
+
+/* Card-like container */
+.container {
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Title */
+h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Styling for the question */
+.question {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin: 20px 0;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+
+/* Styling for the answer input */
+.input {
+  padding: 15px;
+  font-size: 1.5rem;
+  width: 100%;
+  margin-top: 20px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+.input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Styling for buttons */
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Feedback message styles */
+.feedback {
+  font-size: 1.5rem;
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 12px;
+  color: white;
+  display: none;
+}
+
+.correct {
+  background-color: #28a745; /* Green */
+}
+
+.incorrect {
+  background-color: #dc3545; /* Red */
+}
+
+.correct-message, .incorrect-message {
+  font-size: 1.5rem;
+  margin-top: 10px;
+}
+
+/* Transition background color for the whole screen */
+body.correct {
+  background-color: #28a745; /* Green */
+}
+
+body.incorrect {
+  background-color: #dc3545; /* Red */
+}
+
+
+
+
+
+/* Background animation for floating numbers */
+@keyframes float {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-100px);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-200px);
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.6;
+  }
+  75% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Floating numbers in background */
+.number {
+  position: absolute;
+  color: rgba(0, 123, 255, 0.8);
+  font-weight: bold;
+  animation: float 1s ease-in-out infinite, pop 1s ease-in-out;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  font-size: 4rem;
+}
+
+/* Randomizing the number appearance */
+.number:nth-child(odd) {
+  animation-delay: -1s;
+}
+
+.number:nth-child(even) {
+  animation-delay: 1s;
+}
+
+
+
+
+/* Add styles for the mocking popup */
+.mocking-popup {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(200, 0, 0, 0.7);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  animation: popupAnimation 5s ease-out;
+  z-index: 1000; /* Ensure it appears on top */
+}
+
+/* Animation for popup */
+@keyframes popupAnimation {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
